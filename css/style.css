@@ -1,0 +1,101 @@
+/* css/style.css */
+
+/* Быстро менять шрифты/цвета можно здесь */
+:root{
+  --brand-1: #0d6efd;     /* цвет 1 (хедер/акценты) */
+  --brand-2: #6f42c1;     /* цвет 2 (хедер/акценты) */
+  --bg: #f6f7fb;          /* фон страницы */
+  --app-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  font-family: var(--app-font);
+}
+
+/* Пример локального TTF (если надо): лучше используйте .woff2 */
+@font-face {
+  font-family: "Rostov";
+  src: url("../assets/fonts/ofont.ru_Rostov.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Локальный шрифт (без CDN): положите .woff2 в assets/fonts/ и раскомментируйте */
+/*
+@font-face {
+  font-family: "AppFont";
+  src: url("../assets/fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "AppFont";
+  src: url("../assets/fonts/Inter-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+/* Если хотите включить Rostov — просто раскомментируйте строку ниже */
+/* :root{ --app-font: "Rostov", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; } */
+
+
+
+.brand-gradient {
+  background: linear-gradient(90deg, var(--brand-1) 0%, var(--brand-2) 100%);
+}
+
+/* Быстрая смена цвета основных кнопок (Bootstrap override) */
+.btn-primary {
+  background-color: var(--brand-1);
+  border-color: var(--brand-1);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: color-mix(in srgb, var(--brand-1) 85%, #000 15%);
+  border-color: color-mix(in srgb, var(--brand-1) 85%, #000 15%);
+}
+
+.brand-gradient .navbar-brand,
+.brand-gradient .nav-link {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.brand-gradient .nav-link:hover {
+  color: #ffffff !important;
+}
+
+.card {
+  border: 0;
+  box-shadow: 0 8px 24px rgba(20, 20, 43, 0.06);
+}
+
+.form-hint {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.badge-status {
+  font-weight: 600;
+}
+
+/* Слайдер: одинаковый размер при любых картинках */
+.carousel .carousel-item img {
+  width: 100%;
+  aspect-ratio: 12 / 5;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* На очень узких экранах уменьшаем высоту (390x844 ок) */
+@media (max-width: 420px) {
+  .carousel .carousel-item img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
